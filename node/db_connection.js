@@ -2,7 +2,7 @@ var http = require("http"),
     url = require("url"),
     mysql = require("mysql2/promise"),
     fs = require("fs"),
-    config = require("/home/jeremy/oth-shared/config.json"),
+    config = require("/home/jeremy/oth_shared/config.json"),
 	{ spawn } = require("child_process");
 const getOthCupData = require("./othcup_data");
 

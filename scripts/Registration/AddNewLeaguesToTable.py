@@ -1,10 +1,10 @@
 import os
-import pymysql
 import sys
 
 # OTH includes
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))) # ./../../
-from shared import Config
+from scripts import Config
+from scripts.Shared import connect_to_database
 
 with open(Config.config["website_srcroot"] + "scripts/WeekVars.txt", "r") as week_vars:
     previous_year = int(week_vars.readline().strip())
@@ -18,12 +18,7 @@ query = """
     WHERE year = %s
 """
 
-db = pymysql.connect(
-    host=Config.config["sql_hostname"],
-    user=Config.config["sql_username"],
-    passwd=Config.config["sql_password"],
-    db=Config.config["sql_dbname"],
-)
+db = connect_to_database()
 
 try:
     with db.cursor() as cursor:

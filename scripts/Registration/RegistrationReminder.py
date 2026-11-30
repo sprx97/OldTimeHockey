@@ -5,8 +5,8 @@ import sys
 
 # OTH includes
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))) # ./../../
-from shared.Shared import *
-from shared.Emailer import Emailer
+from scripts.Shared import *
+from scripts.Emailer import Emailer
 
 DEBUG = True
 

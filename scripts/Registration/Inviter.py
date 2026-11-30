@@ -8,9 +8,9 @@ from lxml import html
 
 # OTH includes
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))) # ./../../
-from shared import Shared
-from shared import Config
-from shared.Emailer import Emailer
+from scripts import Shared
+from scripts import Config
+from scripts.Emailer import Emailer
 
 DEBUG = True
 send_emails = True

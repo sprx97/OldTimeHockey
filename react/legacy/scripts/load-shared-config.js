@@ -1,7 +1,9 @@
 const fs = require('fs');
 
-const sharedConfigPath = '/home/jeremy/oth-shared/config.json';
+const sharedConfigPath = '/home/jeremy/oth_shared/config.json';
 const sharedConfig = JSON.parse(fs.readFileSync(sharedConfigPath, 'utf8'));
+const playoffWeeksPath = '/home/jeremy/oth_shared/playoff_weeks.json';
+const playoffWeeks = JSON.parse(fs.readFileSync(playoffWeeksPath, 'utf8'));
 const enableLogin = sharedConfig.features && sharedConfig.features.enableLogin;
 const year = sharedConfig.year;
 
@@ -13,5 +15,10 @@ if (year === undefined || year === null || year === '') {
   throw new Error(`Expected year in ${sharedConfigPath}`);
 }
 
+if (typeof playoffWeeks.default_last_regular_week !== 'number' || !playoffWeeks.last_regular_week_by_year) {
+  throw new Error(`Expected playoff week cutoffs in ${playoffWeeksPath}`);
+}
+
 process.env.REACT_APP_ENABLE_LOGIN = String(enableLogin);
 process.env.REACT_APP_YEAR = String(year);
+process.env.REACT_APP_PLAYOFF_WEEK_CONFIG = JSON.stringify(playoffWeeks);

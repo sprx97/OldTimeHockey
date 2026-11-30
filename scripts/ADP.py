@@ -5,7 +5,8 @@ import sys
 
 # Import our config file
 sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))) # ../../
-from shared import Config
+from scripts import Config
+from scripts.Shared import connect_to_database
 
 if len(sys.argv) < 2:
     year = Config.config["year"]
@@ -13,7 +14,7 @@ else:
     year = sys.argv[1]
 
 # Grab the list of leagues for this query from our database
-db = pymysql.connect(host=Config.config["sql_hostname"], user=Config.config["sql_username"], passwd=Config.config["sql_password"], db=Config.config["sql_dbname"])
+db = connect_to_database()
 cursor = db.cursor(pymysql.cursors.DictCursor)
 cursor.execute("SELECT L.id FROM Leagues L WHERE L.year=%s", (year,))
 leagues = cursor.fetchall()

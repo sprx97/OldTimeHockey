@@ -11,8 +11,8 @@ import requests
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from shared import Config
-from shared.Shared import get_leagues_from_database, get_owner_for_team, make_api_call
+from scripts import Config
+from scripts.Shared import get_leagues_from_database, get_owner_for_team, make_api_call
 
 WEBHOOK_URLS = (
     Config.config["mods_webhook_url"],
@@ -37,7 +37,7 @@ def get_new_trades(posted_trade_ids):
         data = make_api_call(
             f"https://www.fleaflicker.com/api/FetchTrades?sport=NHL&league_id={league['id']}&filter=TRADES_UNDER_REVIEW"
         )
-        if data is None or "trades" not in data:
+        if not data or "trades" not in data:
             continue
 
         for trade in data["trades"]:

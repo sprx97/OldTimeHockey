@@ -6,8 +6,8 @@ import ujson
 
 # OTH includes
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))) # ./../../
-from shared.Shared import *
-from shared import Config
+from scripts.Shared import *
+from scripts import Config
 
 # TODO: Consider adding a constant random.seed so it's reproducible
 

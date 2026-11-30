@@ -8,8 +8,8 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 
-sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))) # ./..
-from shared import Config
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))) # ./../..
+from scripts import Config
 
 ############################
 # HEY YOU!
@@ -19,13 +19,13 @@ from shared import Config
 # But for now this is a hacky solution.
 #
 # For now, SPRX has a minimized local copy on his onedrive that will
-# regenerate those two token files for you. Just get those and replace the contents of Emailer/tokens/*token.json
+# regenerate those two token files for you. Just get those and replace the contents of scripts/Emailer/tokens/*token.json
 # and pray that nothing else goes wrong.
 ############################
 
 def obtain_creds(file, scopes):
     creds = None
-    file = Config.config["website_srcroot"] + "shared/Emailer/tokens/" + file # Use special tokens directory
+    file = Config.config["website_srcroot"] + "scripts/Emailer/tokens/" + file # Use special tokens directory
 
     # Read a stored credentials file if it exists
     if os.path.exists(file):
@@ -41,7 +41,7 @@ def obtain_creds(file, scopes):
         # Otherwise create new creds from a login
         else:
             print("Requesting new gmail credentials")
-            flow = InstalledAppFlow.from_client_secrets_file(Config.config["website_srcroot"] + "shared/Emailer/auth.json", scopes)
+            flow = InstalledAppFlow.from_client_secrets_file(Config.config["website_srcroot"] + "scripts/Emailer/auth.json", scopes)
             creds = flow.run_local_server(port=0)
 
         # Save creds for next run

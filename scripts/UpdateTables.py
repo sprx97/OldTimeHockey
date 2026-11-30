@@ -6,8 +6,8 @@ import sys
 
 # OTH includes
 sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))) # ./../
-from shared import Shared
-from shared import Config
+from scripts import Shared
+from scripts import Config
 
 years_to_update = [] # can manually seed if necessary
 playoffs_to_update = []
@@ -236,7 +236,7 @@ def getDraftOrder(league_id, year):
     return response.json()["draftOrder"]
 
 if __name__ == "__main__":
-    db = pymysql.connect(host=Config.config["sql_hostname"], user=Config.config["sql_username"], passwd=Config.config["sql_password"], db=Config.config["sql_dbname"], charset="utf8mb4", cursorclass=pymysql.cursors.DictCursor)
+    db = Shared.connect_to_database(charset="utf8mb4", cursorclass=pymysql.cursors.DictCursor)
     cursor = db.cursor()
 
     for year in years_to_update:

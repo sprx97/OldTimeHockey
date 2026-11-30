@@ -7,8 +7,8 @@ import sys
 
 # Import our config file
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))) # ./../../
-from shared import Config
-from shared.Emailer import Emailer
+from scripts import Config
+from scripts.Emailer import Emailer
 
 NUM_TEAMS_PER_LEAGUE = 14
 NUM_SPACER_ROWS = 3

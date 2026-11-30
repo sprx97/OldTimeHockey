@@ -7,8 +7,8 @@ import time
 
 # OTH includes
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))) # ./../../
-from shared import Shared
-from shared import Config
+from scripts import Shared
+from scripts import Config
 
 # NB: Fleaflicker limits us to 90 requests per minute. This script uses a lot.
 #     For each league (15x), we have:

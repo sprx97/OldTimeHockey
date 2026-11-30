@@ -7,8 +7,8 @@ scripts/*.timestamp
 
 # Personal info
 *config.json
-shared/Emailer/auth.json
-shared/Emailer/tokens/*
+scripts/Emailer/auth.json
+scripts/Emailer/tokens/*
 scripts/PlayoffOdds/yahoo_auth.json
 
 # react

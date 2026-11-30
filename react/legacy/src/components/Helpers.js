@@ -25,24 +25,11 @@ export function isDoubleDemoTier(year, tier) {
 }
 
 // Most seasons playoffs start in week 24, but some are special cases.
+const playoffWeekConfig = JSON.parse(process.env.REACT_APP_PLAYOFF_WEEK_CONFIG || '{}');
+
 export function isPlayoffWeek(week, year) {
-  switch (year)
-  {
-    case 2012:
-      return week > 10;
-    case 2013:
-      return week > 20;
-    case 2020:
-      return week > 13;
-    case 2021:
-      return week > 25;
-    case 2022:
-    case 2023:
-    case 2024:
-      return week > 22;
-    default:
-      return week > 23;
-  }
+  const lastRegularWeek = playoffWeekConfig.last_regular_week_by_year?.[year] ?? playoffWeekConfig.default_last_regular_week ?? 23;
+  return week > lastRegularWeek;
 }
 
 // Returns the appropriate trophy image file for a given tier and year

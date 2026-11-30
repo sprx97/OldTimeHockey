@@ -12,8 +12,8 @@ import requests
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from shared import Config
-from shared.Shared import get_leagues_from_database, log_api_usage_telemetry, make_api_call
+from scripts import Config
+from scripts.Shared import get_leagues_from_database, log_api_usage_telemetry, make_api_call
 
 MIN_INACTIVE_DAYS = 7
 WEBHOOK_URL = Config.config["mods_webhook_url"]
@@ -24,9 +24,13 @@ def find_inactives():
     leagues = get_leagues_from_database(Config.config["year"])
 
     for league in leagues:
-        for team in make_api_call(
+        standings = make_api_call(
             f"https://www.fleaflicker.com/api/FetchLeagueStandings?sport=NHL&league_id={league['id']}"
-        )["divisions"][0]["teams"]:
+        )
+        if not standings:
+            continue
+
+        for team in standings["divisions"][0]["teams"]:
             team_url = f"https://www.fleaflicker.com/nhl/leagues/{league['id']}/teams/{team['id']}"
 
             if "owners" not in team:

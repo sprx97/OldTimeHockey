@@ -7,8 +7,8 @@ import time
 
 # OTH includes
 sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))) # ./../
-from shared.Shared import *
-from shared import Config
+from scripts.Shared import *
+from scripts import Config
 
 LOCKFILE = f"{Config.config['website_srcroot']}scripts/UpdateCurrentPF.lock"
 TIMESTAMP = f"{Config.config['website_srcroot']}scripts/UpdateCurrentPF.timestamp"
@@ -77,7 +77,7 @@ try:
         years_to_update.append(int(f.readline().strip()))
         week = int(f.readline().strip())
 
-        db = pymysql.connect(host=Config.config["sql_hostname"], user=Config.config["sql_username"], passwd=Config.config["sql_password"], db=Config.config["sql_dbname"], cursorclass=pymysql.cursors.DictCursor)
+        db = connect_to_database(cursorclass=pymysql.cursors.DictCursor)
         cursor = db.cursor()
 
         for year in years_to_update:

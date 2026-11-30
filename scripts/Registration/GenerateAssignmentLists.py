@@ -4,7 +4,8 @@ import sys
 
 # OTH includes
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))) # ./../../
-from shared import Config
+from scripts import Config
+from scripts.Shared import connect_to_database
 
 # TODO: This needs to handle name changes
 
@@ -12,7 +13,7 @@ f = open(Config.config["website_srcroot"] + "scripts/WeekVars.txt", "r")
 year = int(f.readline().strip())
 f.close()
 
-DB = pymysql.connect(host=Config.config["sql_hostname"], user=Config.config["sql_username"], passwd=Config.config["sql_password"], db=Config.config["sql_dbname"], cursorclass=pymysql.cursors.DictCursor)
+DB = connect_to_database(cursorclass=pymysql.cursors.DictCursor)
 cursor = DB.cursor()
 
 d1 = []

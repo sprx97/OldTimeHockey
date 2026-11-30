@@ -6,8 +6,8 @@ import sys
 
 # OTH includes
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))) # ./../../
-from shared import Shared
-from shared import Config
+from scripts import Shared
+from scripts import Config
 
 DEBUG = True
 
