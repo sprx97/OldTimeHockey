@@ -83,7 +83,7 @@ async function handleV2(request, response) {
 				year_where = `WHERE year=?`;
 				yearparams = [query.year];
 			}
-			content = await makeSqlQuery(`SELECT id, year, tier, name FROM Leagues ${year_where}`, yearparams)
+			content = JSON.stringify(await makeSqlQuery(`SELECT id, year, tier, name FROM Leagues ${year_where}`, yearparams));
 		}
 		break;
 
@@ -102,7 +102,7 @@ async function handleV2(request, response) {
 
 		case "/standings/advanced/xWins":
 		{
-			content = await makeSqlQuery("SELECT * FROM Teams LIMIT 10");
+			content = JSON.stringify(await makeSqlQuery("SELECT * FROM Teams LIMIT 10"));
 		}
 		break;
 
