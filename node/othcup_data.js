@@ -191,9 +191,14 @@ function decorateMatch(match, scoreMap) {
     : scoreOne === null || scoreTwo === null || tied
       ? null
       : (scoreOne > scoreTwo ? Number(match.team_one_id) : Number(match.team_two_id));
-  const displayedWinnerId = match.override_winning_team_id === null || match.override_winning_team_id === undefined
-    ? winnerId
+  const overrideWinnerId = match.override_winning_team_id === null || match.override_winning_team_id === undefined
+    ? null
     : Number(match.override_winning_team_id);
+  const validOverrideWinner = [match.team_one_id, match.team_two_id]
+    .some(teamId => teamId !== null && teamId !== undefined && Number(teamId) === overrideWinnerId);
+  const displayedWinnerId = overrideWinnerId === null
+    ? winnerId
+    : (validOverrideWinner ? overrideWinnerId : null);
 
   return {
     ...match,
@@ -534,6 +539,7 @@ module.exports = async function getOthCupData(pool, requestedYear) {
     teams: cupTeams,
     group_rounds: groupRounds,
     groups,
+    knockout_seed_order: buildSeedOrder(Number(tournaments[0].knockout_size)),
     knockout_rounds: knockoutRounds,
     bracket_stages: Number(tournaments[0].is_double_elimination) ? bracketStages : [],
     grand_final_status: grandFinalStatus

@@ -335,8 +335,8 @@ function OTHCup() {
                         <button className={groupView === 'standings' ? 'selected' : ''} onClick={() => setGroupViews(current => ({ ...current, [group.group_number]: 'standings' }))}>Standings</button>
                         <button className={groupView === 'matches' ? 'selected' : ''} onClick={() => setGroupViews(current => ({ ...current, [group.group_number]: 'matches' }))}>Matches</button>
                       </div>
-                      {groupView === 'matches' && <label className="cup-matchday-picker">Match day <select value={selectedRound?.round_number || ''} onChange={event => setGroupMatchRounds(current => ({ ...current, [group.group_number]: event.target.value }))}>
-                        {groupRounds.map(round => <option key={round.round_number} value={round.round_number}>Day {round.round_number} · Week {round.first_week}</option>)}
+                      {groupView === 'matches' && <label className="cup-matchday-picker">Round <select value={selectedRound?.round_number || ''} onChange={event => setGroupMatchRounds(current => ({ ...current, [group.group_number]: event.target.value }))}>
+                        {groupRounds.map(round => <option key={round.round_number} value={round.round_number}>Match {round.round_number} · Week {round.first_week}</option>)}
                       </select></label>}
                     </div>
                   </header>
