@@ -15,7 +15,16 @@ if (year === undefined || year === null || year === '') {
   throw new Error(`Expected year in ${sharedConfigPath}`);
 }
 
-if (typeof playoffWeeks.default_last_regular_week !== 'number' || !playoffWeeks.last_regular_week_by_year) {
+const playoffWeekCutoffs = playoffWeeks.last_regular_week_by_year;
+const validCutoffs = playoffWeekCutoffs
+  && typeof playoffWeekCutoffs === 'object'
+  && !Array.isArray(playoffWeekCutoffs)
+  && Object.keys(playoffWeekCutoffs).length > 0
+  && Object.values(playoffWeekCutoffs).every(week => Number.isInteger(week) && week >= 0);
+
+if (!Number.isInteger(playoffWeeks.default_last_regular_week)
+  || playoffWeeks.default_last_regular_week < 0
+  || !validCutoffs) {
   throw new Error(`Expected playoff week cutoffs in ${playoffWeeksPath}`);
 }
 

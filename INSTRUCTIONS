@@ -10,7 +10,7 @@ Things to do at the beginning of a year:
 - Add the new year as an option in ADP.js
 - Uncomment the /etc/crontab lines for OTH (only do this the day the season starts)
 - Clear/update the standings for the OT Challenge
-- Update the year variable in shared/Config.json
+- Update `year` in `/home/jeremy/oth_shared/config.json` (see [OTH-Shared](https://github.com/sprx97/OTH-Shared))
 - Fix the "week" variable line in UpdateCurrentPF.py to account for the current season (the correct formuala to find the scoring_period for each week depends on what day of week the season starts on)
 - Update /home/jeremy/oth_shared/playoff_weeks.json if a season has a nonstandard playoff cutoff
 
