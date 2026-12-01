@@ -6,7 +6,7 @@ import sys
 # OTH includes
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))) # ./../../
 from scripts.Shared import *
-from scripts.Emailer import Emailer
+from oth_shared import emailer
 
 DEBUG = True
 
@@ -35,7 +35,7 @@ if month >= 10 or month <= 6:
     quit()
 
 # Get the registration spreadsheets
-sheets_service = Emailer.get_sheets_service()
+sheets_service = emailer.get_sheets_service()
 sheets = sheets_service.spreadsheets()
 
 last_year = sheets.values().get(spreadsheetId=Config.config["reg_sheet_id"], range=f"{year-1}-{year}!A:X").execute()
@@ -81,7 +81,7 @@ f"Drafts this year will take place {draft_dates}. Hope to see you back!\n\n" + \
 f"If you do not register this season you will be removed from this list, so no further action required.\n\n" + \
 "-- Admins"
 
-gmail_service = Emailer.get_gmail_service()
+gmail_service = emailer.get_gmail_service()
 
 print(f"{subject}\n{body}\n")
 
@@ -100,4 +100,4 @@ for n in range(0, len(emails), NUM_PER_SLICE):
 
     # Send the email
     bcc = ",".join(emails_slice)
-    Emailer.send_message(gmail_service, subject, body, to, None, bcc)
+    emailer.send_message(gmail_service, subject, body, to, None, bcc)

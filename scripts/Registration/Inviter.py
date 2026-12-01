@@ -10,7 +10,7 @@ from lxml import html
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))) # ./../../
 from scripts import Shared
 from scripts import Config
-from scripts.Emailer import Emailer
+from oth_shared import emailer
 
 DEBUG = True
 send_emails = True
@@ -62,7 +62,7 @@ for league in leagues:
 
     # Get the email addresses for this league from the registration spreadsheet
     emails = []
-    sheets_service = Emailer.get_sheets_service()
+    sheets_service = emailer.get_sheets_service()
     sheets = sheets_service.spreadsheets()
     rows = sheets.values().get(spreadsheetId=Config.config["reg_sheet_id"], range="Responses!A:W").execute()
     values = rows.get("values", [])
@@ -117,7 +117,7 @@ for league in leagues:
 
 # Construct and send the emails
 to = "roldtimehockey@gmail.com"
-gmail_service = Emailer.get_gmail_service()
+gmail_service = emailer.get_gmail_service()
 
 for league_name, emails, invite_link in email_batches:
     subject = f"OldTimeHockey Invite: {league_name} Division (Accept ASAP)"
@@ -140,6 +140,6 @@ for league_name, emails, invite_link in email_batches:
     print(f"Sending {len(recipients)} emails for {league_name} to {recipients}.")
     if not DEBUG and send_emails:
         bcc = ",".join(recipients)
-        Emailer.send_message(gmail_service, subject, body, to, None, bcc)
+        emailer.send_message(gmail_service, subject, body, to, None, bcc)
     else:
         print("Emails not sent. Edit script to enable.")

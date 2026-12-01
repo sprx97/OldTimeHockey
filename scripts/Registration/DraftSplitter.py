@@ -8,7 +8,7 @@ import sys
 # Import our config file
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))) # ./../../
 from scripts import Config
-from scripts.Emailer import Emailer
+from oth_shared import emailer
 
 NUM_TEAMS_PER_LEAGUE = 14
 NUM_SPACER_ROWS = 3
@@ -53,7 +53,7 @@ if star_threshold not in ["2", "3", "4", "5"]:
 star_threshold = int(star_threshold)   
 
 # Get the registration spreadsheet
-sheets_service = Emailer.get_sheets_service()
+sheets_service = emailer.get_sheets_service()
 sheets = sheets_service.spreadsheets()
 rows = sheets.values().get(spreadsheetId=Config.config["reg_sheet_id"], range="Responses!A:W").execute()
 
