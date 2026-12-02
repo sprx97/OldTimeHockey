@@ -198,3 +198,7 @@ for league in leagues:
     db.commit()
     Shared.flush_telemetry()
     time.sleep(20) # Rest a bit between each league, because these API calls are intense
+
+Shared.notify_owner_discord(
+    f"PullDailyScores completed successfully for {year}, week {week}; processed {len(leagues)} leagues."
+)

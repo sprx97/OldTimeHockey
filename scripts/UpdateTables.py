@@ -319,3 +319,6 @@ if __name__ == "__main__":
     db.commit()
 
     Shared.flush_telemetry()
+    Shared.notify_owner_discord(
+        f"UpdateTables completed successfully for standings years {years_to_update} and playoff years {playoffs_to_update}."
+    )

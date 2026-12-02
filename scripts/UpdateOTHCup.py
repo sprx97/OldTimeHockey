@@ -207,6 +207,7 @@ def main():
                 create_next_knockout_round(cursor, year, week, cup_data)
             update_round_status(cursor, year, week, "in progress")
         db.commit()
+        Shared.notify_owner_discord(f"UpdateOTHCup completed successfully for {year}, week {week}.")
     finally:
         db.close()
 
