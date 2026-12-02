@@ -45,7 +45,9 @@ def GetScores(league_id, year, week=None):
         else:
             scoreboard = Shared.make_api_call(f"https://www.fleaflicker.com/api/FetchLeagueScoreboard?sport=NHL&league_id={league_id}&season={year}&scoring_period={start}")
         if not scoreboard.get("games") or not scoreboard["games"][0].get("isFinalScore"):
-            print(f"Week {week_id} does not have final results. Skipping.")
+            message = f"PullDailyScores: Week {week_id} does not have final results for league {league_id}, {year}. Skipping."
+            Shared.notify_owner_discord(message)
+            print(message)
             continue
 
         for game in scoreboard["games"]:
