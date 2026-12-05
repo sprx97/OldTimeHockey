@@ -6,6 +6,7 @@ import time
 # OTH includes
 sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))) # ./../
 from scripts import Shared
+from oth_shared.notify_owner import notify_owner_discord
 from scripts import Config
 
 db = Shared.connect_to_database()
@@ -46,7 +47,7 @@ def GetScores(league_id, year, week=None):
             scoreboard = Shared.make_api_call(f"https://www.fleaflicker.com/api/FetchLeagueScoreboard?sport=NHL&league_id={league_id}&season={year}&scoring_period={start}")
         if not scoreboard.get("games") or not scoreboard["games"][0].get("isFinalScore"):
             message = f"PullDailyScores: Week {week_id} does not have final results for league {league_id}, {year}. Skipping."
-            Shared.notify_owner_discord(message)
+            notify_owner_discord(message)
             print(message)
             continue
 
@@ -199,6 +200,6 @@ for league in leagues:
     Shared.flush_telemetry()
     time.sleep(20) # Rest a bit between each league, because these API calls are intense
 
-Shared.notify_owner_discord(
+notify_owner_discord(
     f"PullDailyScores completed successfully for {year}, week {week}; processed {len(leagues)} leagues."
 )

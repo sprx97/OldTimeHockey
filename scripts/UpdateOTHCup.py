@@ -8,6 +8,7 @@ from urllib.request import urlopen
 # OTH includes
 sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
 from scripts import Config, Shared
+from oth_shared.notify_owner import notify_owner_discord
 
 # Update a round's status string for the given week.
 def update_round_status(cursor, year, week, status):
@@ -43,7 +44,7 @@ def fetch_othcup_data(year):
             return json.load(response)
     except (URLError, TimeoutError, ValueError) as error:
         message = f"Could not load OTH Cup data for {year}: {error}"
-        Shared.notify_owner_discord(message)
+        notify_owner_discord(message)
         print(message)
         raise
 
@@ -84,7 +85,7 @@ def is_knockout_stage_seeded(cursor, year):
 def knockout_seed_for_group_finish(group_number, place):
     if not 1 <= group_number <= 32 or not 1 <= place <= 4:
         message = f"Unsupported OTH Cup group/place: {group_number}/{place}."
-        Shared.notify_owner_discord(message)
+        notify_owner_discord(message)
         raise ValueError(message)
 
     group_block, group_position = divmod(group_number - 1, 4)
@@ -104,7 +105,7 @@ def seed_knockout_teams(cursor, year, standings):
     knockout_size = int(tournament["knockout_size"] or 0)
     if num_groups != 32 or knockout_size != 128 or len(standings["groups"]) != 32:
         message = f"Invalid OTH Cup seeding configuration for {year}: expected 32 groups and 128 knockout teams."
-        Shared.notify_owner_discord(message)
+        notify_owner_discord(message)
         print(f"The static OTH Cup crossover requires 32 groups and 128 knockout teams; seeds were not assigned for {year}.")
         raise RuntimeError(message)
 
@@ -114,7 +115,7 @@ def seed_knockout_teams(cursor, year, standings):
         group_teams = group["teams"]
         if len(group_teams) < 4:
             message = f"OTH Cup group {group_number} has fewer than four teams for {year}."
-            Shared.notify_owner_discord(message)
+            notify_owner_discord(message)
             raise RuntimeError(message)
         for place, team in enumerate(group_teams[:4], start=1):
             seed = knockout_seed_for_group_finish(group_number, place)
@@ -173,11 +174,11 @@ def create_next_knockout_round(cursor, year, week, cup_data):
     if not advancing or any(team_id is None for team_id in advancing):
         if any(match.get("is_tie") for match in previous_matches):
             message = f"Cannot create OTH Cup knockout round {round_number}; a previous match is tied."
-            Shared.notify_owner_discord(message)
+            notify_owner_discord(message)
             print(message)
             return
         message = f"Cannot create OTH Cup knockout round {round_number}; a previous match has no resolved winner."
-        Shared.notify_owner_discord(message)
+        notify_owner_discord(message)
         print(message)
         return
 
@@ -207,7 +208,7 @@ def main():
                 create_next_knockout_round(cursor, year, week, cup_data)
             update_round_status(cursor, year, week, "in progress")
         db.commit()
-        Shared.notify_owner_discord(f"UpdateOTHCup completed successfully for {year}, week {week}.")
+        notify_owner_discord(f"UpdateOTHCup completed successfully for {year}, week {week}.")
     finally:
         db.close()
 

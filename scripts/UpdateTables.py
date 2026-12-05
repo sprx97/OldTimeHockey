@@ -7,6 +7,7 @@ import sys
 # OTH includes
 sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))) # ./../
 from scripts import Shared
+from oth_shared.notify_owner import notify_owner_discord
 from scripts import Config
 
 years_to_update = [] # can manually seed if necessary
@@ -223,7 +224,7 @@ def getPlayoffs(league_id, year):
             teams[home_id]["losses_" + game_type] += 1
         else:
             message = f"UpdateTables: Invalid playoff result for game {game.get('id')}: {game.get('homeResult')}"
-            Shared.notify_owner_discord(message)
+            notify_owner_discord(message)
             raise ValueError(message)
 
         teams[away_id]["points_for_" + game_type] += round(game["awayScore"]["score"]["value"], 2)
@@ -282,7 +283,7 @@ if __name__ == "__main__":
                                    (next["team_name"], next["wins"], next["losses"], next["ties"], next["points_for"], next["points_against"], next["coach_rating"], next["is_champ"], next["team_id"], year))
                 else:
                     message = "UpdateTables:Error: more than one team matches teamID: " + str(next["team_id"])
-                    Shared.notify_owner_discord(message)
+                    notify_owner_discord(message)
                     raise Exception(message)
 
                 # only update the user if there is actually another user
@@ -295,7 +296,7 @@ if __name__ == "__main__":
                         cursor.execute("UPDATE Users set FFname=%s where FFid=%s", (next["user_name"], next["user_id"]))
                     else:
                         message = "UpdateTables: Error: more than one user matches userID: " + str(next["user_id"])
-                        Shared.notify_owner_discord(message)
+                        notify_owner_discord(message)
                         raise Exception(message)
     
     for year in playoffs_to_update:
@@ -308,7 +309,7 @@ if __name__ == "__main__":
                 cursor.execute("SELECT 1 from Teams where teamID=%s AND year=%s", (next_id, year))
                 if cursor.fetchone() is None:
                     message = f"UpdateTables: Error: no Teams row matches teamID {next_id} in year {year}"
-                    Shared.notify_owner_discord(message)
+                    notify_owner_discord(message)
                     raise Exception(message)
 
                 columns = list(stats.keys())
@@ -319,6 +320,6 @@ if __name__ == "__main__":
     db.commit()
 
     Shared.flush_telemetry()
-    Shared.notify_owner_discord(
+    notify_owner_discord(
         f"UpdateTables completed successfully for standings years {years_to_update} and playoff years {playoffs_to_update}."
     )

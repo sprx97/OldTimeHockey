@@ -13,7 +13,6 @@ from oth_shared.shared import (
     is_playoff_week,
     log_api_usage_telemetry,
     make_api_call,
-    notify_owner_discord,
 )
 
 LoadJsonFile = _partial(_load_json_file, root=Config.config["website_srcroot"])
