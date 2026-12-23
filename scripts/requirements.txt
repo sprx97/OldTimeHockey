@@ -3,6 +3,6 @@ lxml==6.1.0
 oth-shared
 PyMySQL==1.1.2
 requests==2.33.0
-ujson==5.12.1
+ujson==6.0.0
 yahoo-fantasy-api
 yahoo-oauth
