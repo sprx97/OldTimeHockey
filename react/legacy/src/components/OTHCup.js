@@ -83,7 +83,6 @@ function OTHCup() {
     let active = true;
     setLoading(true);
     setError('');
-    fetch('/node/v2/UpdateCurrentPF');
     fetch(`/node/v2/othcup${yearParam ? `?year=${encodeURIComponent(yearParam)}` : ''}`)
       .then(async response => {
         const body = await response.json();
