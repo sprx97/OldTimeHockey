@@ -3,11 +3,10 @@ import sys
 
 # OTH includes
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))) # ./../../
-from scripts import Config
+from scripts import Config, Shared
 from scripts.Shared import connect_to_database
 
-with open(Config.config["website_srcroot"] + "scripts/WeekVars.txt", "r") as week_vars:
-    previous_year = int(week_vars.readline().strip())
+previous_year, _ = Shared.get_week_vars()
 
 current_year = previous_year + 1
 

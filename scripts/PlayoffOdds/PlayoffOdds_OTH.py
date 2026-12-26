@@ -153,9 +153,7 @@ def calculate_playoff_odds(league, year, current_week = None, use5050 = False):
         directory += f"/fiftyfifty"
     WriteJsonFile(f"{directory}/{current_week}.json", teams)
 
-f = open(Config.config["website_srcroot"] + "scripts/WeekVars.txt", "r")
-year = int(f.readline().strip())
-week = int(f.readline().strip())
+year, week = get_week_vars()
 
 for league in get_leagues_from_database(year, None):
     calculate_playoff_odds(league["id"], league["year"], week)

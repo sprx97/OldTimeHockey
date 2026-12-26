@@ -190,10 +190,7 @@ def create_next_knockout_round(cursor, year, week, cup_data):
 
 # Apply weekly statuses, seed completed group play, and create a ready knockout round.
 def main():
-    week_vars_path = os.path.join(Config.config["website_srcroot"], "scripts", "WeekVars.txt")
-    with open(week_vars_path, "r") as week_vars:
-        year = int(week_vars.readline().strip())
-        week = int(week_vars.readline().strip())
+    year, week = Shared.get_week_vars()
 
     db = Shared.connect_to_database()
     try:

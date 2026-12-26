@@ -73,9 +73,8 @@ try:
 
         years_to_update = [] # Can manually seed if necessary
 
-        f = open(Config.config["website_srcroot"] + "scripts/WeekVars.txt", "r")
-        years_to_update.append(int(f.readline().strip()))
-        week = int(f.readline().strip())
+        year, week = get_week_vars()
+        years_to_update.append(year)
 
         db = connect_to_database(cursorclass=pymysql.cursors.DictCursor)
         cursor = db.cursor()

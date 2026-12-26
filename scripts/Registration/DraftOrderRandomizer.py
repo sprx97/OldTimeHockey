@@ -37,8 +37,8 @@ session = requests.session()
 session.post("https://www.fleaflicker.com/nhl/login", data={"email":Config.config["fleaflicker_email"], "password":Config.config["fleaflicker_password"], "keepMe":"true"})
 
 # Get all of the league IDs
-f = open(Config.config["website_srcroot"] + "scripts/WeekVars.txt", "r")
-year = int(f.readline().strip()) + 1
+year, _ = Shared.get_week_vars()
+year += 1
 leagues = Shared.get_leagues_from_database(year)
 if len(leagues) == 0:
     print(f"No leagues for {year} in database. Ensure WeekVars and DB are correct.")

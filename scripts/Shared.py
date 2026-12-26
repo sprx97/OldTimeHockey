@@ -8,6 +8,7 @@ from oth_shared.shared import (
     WriteJsonFile as _write_json_file,
     connect_to_database,
     flush_telemetry,
+    get_week_vars,
     get_leagues_from_database as _get_leagues_from_database,
     get_owner_for_team as _get_owner_for_team,
     is_playoff_week,

@@ -15,14 +15,11 @@ playoffs_to_update = []
 consolation_repairs = []
 
 if len(sys.argv) == 1: # no arguments
-    f = open(Config.config["website_srcroot"] + "scripts/WeekVars.txt", "r")
-    year = int(f.readline().strip())
-    week = int(f.readline().strip())
+    year, week = Shared.get_week_vars()
 
     years_to_update.append(year)
     if Shared.is_playoff_week(week, year):
         playoffs_to_update.append(year)
-    f.close()
 else:
     for arg in sys.argv[1:]:
         if len(arg) == 4:
