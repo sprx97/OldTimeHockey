@@ -4,6 +4,8 @@ import os
 import pymysql # sql queries
 import sys
 import time
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 # OTH includes
 sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__)))) # ./../
@@ -12,7 +14,30 @@ from scripts import Config
 
 LOCKFILE = f"{Config.config['website_srcroot']}scripts/UpdateCurrentPF.lock"
 TIMESTAMP = f"{Config.config['website_srcroot']}scripts/UpdateCurrentPF.timestamp"
-COOLDOWN = 30
+ACTIVE_COOLDOWN = 30
+INACTIVE_COOLDOWN = 60 * 60
+
+def get_active_game_window(now):
+    scoreboard = make_api_call("https://api-web.nhle.com/v1/scoreboard/now")
+    if not scoreboard:
+        return False
+
+    nhl_date = now.astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat()
+    start_times = []
+    for date_games in scoreboard.get("gamesByDate", []):
+        if date_games.get("date") != nhl_date:
+            continue
+        for game in date_games.get("games", []):
+            start_time = game.get("startTimeUTC")
+            if start_time:
+                start_times.append(datetime.fromisoformat(start_time.replace("Z", "+00:00")))
+
+    if not start_times:
+        return False
+
+    window_start = min(start_times)
+    window_end = max(start_times) + timedelta(hours=4)
+    return window_start <= now <= window_end
 
 def updateCurrentPF(league, year):
     # Track which teams in this division we've updated, because for playoffs, teams on bye don't show up in FetchLeagueScoreboard
@@ -58,17 +83,35 @@ def updateCurrentPF(league, year):
 
 try:
     with FileLock(LOCKFILE, timeout=0):
-        now = time.time()
+        now = datetime.now(timezone.utc)
+        now_timestamp = now.timestamp()
+        active_game_window = get_active_game_window(now)
+        flush_telemetry()
+
+        if not active_game_window:
+            try:
+                with open(TIMESTAMP, "r") as f:
+                    last_run = int(f.readline().strip())
+            except (OSError, ValueError):
+                last_run = 0
+
+            elapsed = now_timestamp - last_run
+            if elapsed < INACTIVE_COOLDOWN:
+                print(f"No NHL games are in the active window. Last run was {int(elapsed)} seconds ago; exiting.")
+            else:
+                print("No NHL games are in the active window. Exiting.")
+            quit()
 
         try:
             with open(TIMESTAMP, "r") as f:
                 last_run = int(f.readline().strip())
-        except:
+        except (OSError, ValueError):
             last_run = 0
 
         # Skip if the script has run too recently
-        if now - last_run < COOLDOWN:
-            print(f"Last run was {now - last_run} seconds ago. Exiting.")
+        elapsed = now_timestamp - last_run
+        if elapsed < ACTIVE_COOLDOWN:
+            print(f"Last run was {int(elapsed)} seconds ago. Exiting.")
             quit()
 
         years_to_update = [] # Can manually seed if necessary
@@ -89,6 +132,6 @@ try:
         flush_telemetry()
 
         with open(TIMESTAMP, "w") as f:
-            f.write(str(int(now)))
+            f.write(str(int(now_timestamp)))
 except Timeout:
     print("UpdateCurrentPF is already running. Exiting.")
