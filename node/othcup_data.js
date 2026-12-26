@@ -177,7 +177,26 @@ function scoreForTeam(teamId, weeks, scoreMap) {
   return roundPoints(weeks.reduce((total, week) => total + scoreMap.get(`${teamId}:${week}`), 0));
 }
 
-function decorateMatch(match, scoreMap) {
+function liveScoreForTeam(match, teamId, currentWeekPF, scoreMap, currentYear, currentWeek, year, scoreOverride) {
+  const weeks = [match.first_week, match.second_week]
+    .filter(week => week !== null && week !== undefined)
+    .map(Number);
+  const liveWeek = Number(currentWeek);
+  if (match.round_status !== "in progress" || Number(year) !== Number(currentYear) || !weeks.includes(liveWeek)) {
+    return null;
+  }
+  if (scoreOverride !== null && scoreOverride !== undefined) return roundPoints(scoreOverride);
+  if (teamId === null || teamId === undefined || currentWeekPF === null || currentWeekPF === undefined || !Number.isFinite(Number(currentWeekPF))) {
+    return null;
+  }
+
+  const finalizedWeeks = weeks.filter(week => week < liveWeek);
+  if (finalizedWeeks.some(week => !scoreMap.has(`${teamId}:${week}`))) return null;
+  const finalizedTotal = finalizedWeeks.reduce((total, week) => total + scoreMap.get(`${teamId}:${week}`), 0);
+  return roundPoints(finalizedTotal + Number(currentWeekPF));
+}
+
+function decorateMatch(match, scoreMap, currentYear, currentWeek, year) {
   const weeks = [match.first_week, match.second_week].filter(week => week !== null && week !== undefined);
   const scoreOne = match.match_type === "bye" || match.team_one_id === null ? null : match.team_one_score_override == null
     ? scoreForTeam(match.team_one_id, weeks, scoreMap)
@@ -204,6 +223,8 @@ function decorateMatch(match, scoreMap) {
     ...match,
     score_one: scoreOne,
     score_two: scoreTwo,
+    live_score_one: match.match_type === "bye" ? null : liveScoreForTeam(match, match.team_one_id, match.team_one_current_week_pf, scoreMap, currentYear, currentWeek, year, match.team_one_score_override),
+    live_score_two: match.match_type === "bye" ? null : liveScoreForTeam(match, match.team_two_id, match.team_two_current_week_pf, scoreMap, currentYear, currentWeek, year, match.team_two_score_override),
     score_weeks: weeks,
     winner_team_id: displayedWinnerId,
     winner_name: displayedWinnerId === Number(match.team_one_id) ? match.team_one_name : (displayedWinnerId === Number(match.team_two_id) ? match.team_two_name : null),
@@ -401,7 +422,7 @@ function resolveScoringNotesFromAdvancement(knockoutRounds) {
   }
 }
 
-module.exports = async function getOthCupData(pool, requestedYear) {
+module.exports = async function getOthCupData(pool, requestedYear, currentYear, currentWeek) {
   if (requestedYear !== undefined && !/^\d{4}$/.test(String(requestedYear))) {
     const error = new Error("year must be a four-digit year");
     error.statusCode = 400;
@@ -433,7 +454,7 @@ module.exports = async function getOthCupData(pool, requestedYear) {
     pool.execute("SELECT ot.`group` AS group_number, ot.team_id, ot.initial_seed, ot.knockout_seed, t.name AS team_name, COALESCE(ot.manager_name_override, u.FFname) AS manager_name FROM OTHCupTeams ot LEFT JOIN Teams t ON t.teamID=ot.team_id AND t.year=ot.year LEFT JOIN Users u ON u.FFid=CASE WHEN t.initialOwner=-1 THEN t.ownerID ELSE t.initialOwner END WHERE ot.year=? ORDER BY ot.`group`, ot.initial_seed", [year]).then(([rows]) => rows),
     pool.execute("SELECT stage, round_number, first_week, second_week, status FROM OTHCupRounds WHERE year=? ORDER BY CASE stage WHEN 'group' THEN 1 WHEN 'knockout' THEN 2 ELSE 3 END, round_number", [year]).then(([rows]) => rows),
     pool.execute("SELECT stage, priority, tiebreak_type FROM OTHCupTiebreakers WHERE year=? ORDER BY stage, priority", [year]).then(([rows]) => rows),
-    pool.execute("SELECT m.match_id, m.match_number, m.match_type, m.stage, m.group_number, m.round AS round_number, m.scoring_note, m.override_winning_team_id, m.team_one_score_override, m.team_two_score_override, m.team_one_id, t1.name AS team_one_name, COALESCE(ot1.manager_name_override, u1.FFname) AS team_one_manager, ot1.initial_seed AS team_one_initial_seed, ot1.knockout_seed AS team_one_knockout_seed, m.team_two_id, t2.name AS team_two_name, COALESCE(ot2.manager_name_override, u2.FFname) AS team_two_manager, ot2.initial_seed AS team_two_initial_seed, ot2.knockout_seed AS team_two_knockout_seed, r.first_week, r.second_week, r.status AS round_status FROM OTHCupMatches m JOIN OTHCupRounds r ON r.year=m.year AND r.stage=m.stage AND r.round_number=m.round LEFT JOIN Teams t1 ON t1.teamID=m.team_one_id AND t1.year=m.year LEFT JOIN Users u1 ON u1.FFid=CASE WHEN t1.initialOwner=-1 THEN t1.ownerID ELSE t1.initialOwner END LEFT JOIN OTHCupTeams ot1 ON ot1.year=m.year AND ot1.team_id=m.team_one_id LEFT JOIN Teams t2 ON t2.teamID=m.team_two_id AND t2.year=m.year LEFT JOIN Users u2 ON u2.FFid=CASE WHEN t2.initialOwner=-1 THEN t2.ownerID ELSE t2.initialOwner END LEFT JOIN OTHCupTeams ot2 ON ot2.year=m.year AND ot2.team_id=m.team_two_id WHERE m.year=? ORDER BY CASE m.stage WHEN 'group' THEN 1 WHEN 'knockout' THEN 2 ELSE 3 END, m.group_number, m.round, m.match_number", [year]).then(([rows]) => rows)
+    pool.execute("SELECT m.match_id, m.match_number, m.match_type, m.stage, m.group_number, m.round AS round_number, m.scoring_note, m.override_winning_team_id, m.team_one_score_override, m.team_two_score_override, m.team_one_id, t1.name AS team_one_name, t1.currentWeekPF AS team_one_current_week_pf, COALESCE(ot1.manager_name_override, u1.FFname) AS team_one_manager, ot1.initial_seed AS team_one_initial_seed, ot1.knockout_seed AS team_one_knockout_seed, m.team_two_id, t2.name AS team_two_name, t2.currentWeekPF AS team_two_current_week_pf, COALESCE(ot2.manager_name_override, u2.FFname) AS team_two_manager, ot2.initial_seed AS team_two_initial_seed, ot2.knockout_seed AS team_two_knockout_seed, r.first_week, r.second_week, r.status AS round_status FROM OTHCupMatches m JOIN OTHCupRounds r ON r.year=m.year AND r.stage=m.stage AND r.round_number=m.round LEFT JOIN Teams t1 ON t1.teamID=m.team_one_id AND t1.year=m.year LEFT JOIN Users u1 ON u1.FFid=CASE WHEN t1.initialOwner=-1 THEN t1.ownerID ELSE t1.initialOwner END LEFT JOIN OTHCupTeams ot1 ON ot1.year=m.year AND ot1.team_id=m.team_one_id LEFT JOIN Teams t2 ON t2.teamID=m.team_two_id AND t2.year=m.year LEFT JOIN Users u2 ON u2.FFid=CASE WHEN t2.initialOwner=-1 THEN t2.ownerID ELSE t2.initialOwner END LEFT JOIN OTHCupTeams ot2 ON ot2.year=m.year AND ot2.team_id=m.team_two_id WHERE m.year=? ORDER BY CASE m.stage WHEN 'group' THEN 1 WHEN 'knockout' THEN 2 ELSE 3 END, m.group_number, m.round, m.match_number", [year]).then(([rows]) => rows)
   ]);
 
   const scoreWeeks = [...new Set(rounds.flatMap(round => [round.first_week, round.second_week].filter(week => week !== null)))];
@@ -447,7 +468,7 @@ module.exports = async function getOthCupData(pool, requestedYear) {
   }
 
   const scoreMap = new Map(scoreRows.map(row => [`${row.team_id}:${row.week}`, Number(row.points)]));
-  const matches = rawMatches.map(match => decorateMatch(match, scoreMap));
+  const matches = rawMatches.map(match => decorateMatch(match, scoreMap, currentYear, currentWeek, year));
   const cupTeams = teams.map(team => ({
     team_id: Number(team.team_id),
     team_name: team.team_name,

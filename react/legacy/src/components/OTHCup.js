@@ -3,9 +3,9 @@ import { useHistory, useLocation } from 'react-router-dom';
 import './OTHCup.css';
 
 const scoreText = value => value === null || value === undefined ? '—' : Number(value).toFixed(2);
-const roundTitle = (round, isDoubleElimination = false) => {
+const roundTitle = (round, isDoubleElimination = false, initialBracketSize = 0, firstRoundNumber = 1) => {
   if (isDoubleElimination) return `Round ${round.round_number}`;
-  const entries = Number(round.matches?.length || 0) * 2;
+  const entries = Math.max(2, Math.ceil(initialBracketSize / (2 ** (Number(round.round_number) - firstRoundNumber))));
   if (entries === 2) return 'Final';
   if (entries === 4) return 'Semifinals';
   return `Round of ${entries}`;
@@ -30,9 +30,16 @@ function OTHCup() {
   const bracketDrag = useRef(null);
   const yearParam = params.get('year') || '2026';
   const hasGroupStage = Number(data?.tournament?.num_groups || 0) > 0;
-  const stage = params.get('stage') === 'knockout' || !hasGroupStage ? 'knockout' : 'group';
+  const groupRounds = data?.group_rounds || [];
+  const groupStageComplete = hasGroupStage && groupRounds.length > 0 && groupRounds.every(round => round.status === 'completed');
+  const stage = params.get('stage') === 'group' && hasGroupStage
+    ? 'group'
+    : params.get('stage') === 'knockout' || !hasGroupStage || groupStageComplete
+      ? 'knockout'
+      : 'group';
   const selectedGroup = params.get('group') || 'all';
-  const startRound = Number(params.get('round') || 1);
+  const requestedStartRound = params.has('round') ? Number(params.get('round')) : null;
+  const startRound = requestedStartRound || 1;
   const zoom = Number(params.get('zoom') || 1);
 
   const setParam = (key, value) => {
@@ -76,6 +83,7 @@ function OTHCup() {
     let active = true;
     setLoading(true);
     setError('');
+    fetch('/node/v2/UpdateCurrentPF');
     fetch(`/node/v2/othcup${yearParam ? `?year=${encodeURIComponent(yearParam)}` : ''}`)
       .then(async response => {
         const body = await response.json();
@@ -94,6 +102,8 @@ function OTHCup() {
 
   const groups = data?.groups || [];
   const rounds = data?.knockout_rounds || [];
+  const initialBracketSize = Number(rounds[0]?.matches?.length || 0) * 2;
+  const firstRoundNumber = Number(rounds[0]?.round_number || 1);
   const tournament = data?.tournament;
   const knockoutStartWeek = rounds.find(round => round.first_week !== null && round.first_week !== undefined)?.first_week;
   const isDoubleElimination = Number(tournament?.is_double_elimination) === 1;
@@ -105,15 +115,24 @@ function OTHCup() {
     ? doubleRoundsRaw.filter(round => Number(round.round_number) !== Number(rounds[rounds.length - 1]?.round_number))
     : doubleRoundsRaw;
   const roundPickerRounds = isDoubleElimination ? doubleRounds : rounds;
-  const effectiveStartRound = roundPickerRounds.some(round => Number(round.round_number) === startRound)
-    ? startRound
+  const currentRound = roundPickerRounds.find(round => round.status === 'in progress');
+  const defaultStartRound = tournament?.status === 'in progress' && currentRound
+    ? Number(currentRound.round_number)
     : Number(roundPickerRounds[0]?.round_number || 1);
+  const effectiveStartRound = roundPickerRounds.some(round => Number(round.round_number) === startRound)
+    ? (requestedStartRound === null ? defaultStartRound : startRound)
+    : Number(roundPickerRounds[0]?.round_number || 1);
+  const selectedRoundIndex = roundPickerRounds.findIndex(round => Number(round.round_number) === effectiveStartRound);
   const activeRounds = rounds.filter(round => Number(round.round_number) >= effectiveStartRound);
+  const isOngoingTournament = tournament?.status === 'in progress';
+  const bracketRounds = !isDoubleElimination && isOngoingTournament
+    ? rounds.filter(round => Number(round.round_number) >= effectiveStartRound)
+    : activeRounds;
   const hasBracketData = isDoubleElimination
     ? (data?.bracket_stages || []).some(item => item.rounds.some(round => round.matches.length > 0))
     : rounds.some(round => round.matches.length > 0);
   const rowHeight = 72;
-  const firstVisibleRound = activeRounds[0];
+  const firstVisibleRound = bracketRounds[0];
   const bracketRows = Math.max(1, Number(firstVisibleRound?.matches?.length || 1));
   const bracketHeight = bracketRows * rowHeight;
   const teamOptions = useMemo(() => (data?.teams || groups.flatMap(group => group.teams)).sort((a, b) => a.manager_name?.localeCompare(b.manager_name || '') || a.initial_seed - b.initial_seed), [data?.teams, groups]);
@@ -153,12 +172,12 @@ function OTHCup() {
         <div className={`cup-match-side ${winnerId === teamOneId ? 'winner' : ''}`}>
           <span className="cup-match-seed">{match.stage !== 'group' ? (match.team_one_knockout_seed || '') : (match.team_one_initial_seed || '')}</span>
           <span className="cup-match-manager"><span className="cup-match-manager-name">{match.match_type === 'bye' && !teamOneId ? 'BYE' : match.team_one_manager || match.team_one_name || `Team ${match.team_one_id || 'TBD'}`}</span>{droppedInSides.has('one') && <span className="cup-drop-in-indicator" role="img" aria-label="Dropped in from upper bracket" title="Dropped in from upper bracket">⬇️</span>}{championMatch && winnerId === teamOneId && <span className="cup-champion-medal" role="img" aria-label="Tournament champion">🥇</span>}</span>
-          <div className="cup-match-score">{match.match_type !== 'bye' && matchInfoText && winnerId === teamOneId && <span className="cup-tiebreak-info" role="img" tabIndex="0" aria-label={matchInfoText} title={matchInfoText}><span>?</span></span>}<strong>{scoreText(match.match_type === 'bye' ? null : match.score_one)}</strong></div>
+          <div className="cup-match-score">{match.match_type !== 'bye' && matchInfoText && winnerId === teamOneId && <span className="cup-tiebreak-info" role="img" tabIndex="0" aria-label={matchInfoText} title={matchInfoText}><span>?</span></span>}<strong>{scoreText(match.match_type === 'bye' ? null : (isInProgress && match.live_score_one !== null ? match.live_score_one : match.score_one))}</strong></div>
         </div>
         <div className={`cup-match-side ${winnerId === teamTwoId ? 'winner' : ''}`}>
           <span className="cup-match-seed">{match.stage !== 'group' ? (match.team_two_knockout_seed || '') : (match.team_two_initial_seed || '')}</span>
           <span className="cup-match-manager"><span className="cup-match-manager-name">{match.match_type === 'bye' && !teamTwoId ? 'BYE' : match.team_two_manager || match.team_two_name || `Team ${match.team_two_id || 'TBD'}`}</span>{droppedInSides.has('two') && <span className="cup-drop-in-indicator" role="img" aria-label="Dropped in from upper bracket" title="Dropped in from upper bracket">⬇️</span>}{championMatch && winnerId === teamTwoId && <span className="cup-champion-medal" role="img" aria-label="Tournament champion">🥇</span>}</span>
-          <div className="cup-match-score">{match.match_type !== 'bye' && matchInfoText && winnerId === teamTwoId && <span className="cup-tiebreak-info" role="img" tabIndex="0" aria-label={matchInfoText} title={matchInfoText}><span>?</span></span>}<strong>{scoreText(match.match_type === 'bye' ? null : match.score_two)}</strong></div>
+          <div className="cup-match-score">{match.match_type !== 'bye' && matchInfoText && winnerId === teamTwoId && <span className="cup-tiebreak-info" role="img" tabIndex="0" aria-label={matchInfoText} title={matchInfoText}><span>?</span></span>}<strong>{scoreText(match.match_type === 'bye' ? null : (isInProgress && match.live_score_two !== null ? match.live_score_two : match.score_two))}</strong></div>
         </div>
         {match.is_tie && <div className="cup-match-foot">Tie to resolve</div>}
       </div>
@@ -166,9 +185,10 @@ function OTHCup() {
   };
 
   const renderLinearConnector = (outerRound, innerRound) => {
-    const span = 2 ** (Number(outerRound.round_number) - startRound);
+    const span = 2 ** (Number(outerRound.round_number) - effectiveStartRound);
     const width = 24;
-    const paths = innerRound.matches.map((match, index) => {
+    const connectorCount = Math.max(innerRound.matches.length, Math.ceil(bracketRows / (span * 2)));
+    const paths = Array.from({ length: connectorCount }, (_, index) => {
         const firstY = (index * 2 * span + span / 2) * rowHeight;
         const secondY = ((index * 2 + 1) * span + span / 2) * rowHeight;
         const middleY = (firstY + secondY) / 2;
@@ -180,16 +200,20 @@ function OTHCup() {
   };
 
   const renderSingleEliminationBracket = () => <div className="cup-linear-bracket" style={{ '--bracket-zoom': zoom, '--cup-bracket-height': `${bracketHeight}px`, '--cup-grid-rows': bracketRows, '--cup-row-height': `${rowHeight}px` }}>
-    {activeRounds.map((round, index) => {
-      const span = 2 ** (Number(round.round_number) - startRound);
+    {bracketRounds.map((round, index) => {
+      const span = 2 ** (Number(round.round_number) - effectiveStartRound);
+      const matchCount = Math.max(round.matches.length, Math.ceil(bracketRows / span));
+      const matches = Array.from({ length: matchCount }, (_, matchIndex) => round.matches[matchIndex] || null);
       return [
         <article className="cup-bracket-round" key={`round-${round.round_number}`}>
-          <header><span>{roundTitle(round)}</span><small>{roundWeeksLabel(round)}</small></header>
+          <header><span>{roundTitle(round, false, initialBracketSize, firstRoundNumber)}</span><small>{roundWeeksLabel(round)}</small></header>
           <div className="cup-round-matches">
-            {round.matches.map((match, matchIndex) => renderMatch(match, round, { gridRow: `${matchIndex * span + 1} / span ${span}` }))}
+            {matches.map((match, matchIndex) => match
+              ? renderMatch(match, round, { gridRow: `${matchIndex * span + 1} / span ${span}` })
+              : <div className="cup-match cup-match-placeholder" aria-hidden="true" key={`placeholder-${round.round_number}-${matchIndex}`} style={{ gridRow: `${matchIndex * span + 1} / span ${span}` }} />)}
           </div>
         </article>,
-        index < activeRounds.length - 1 ? renderLinearConnector(round, activeRounds[index + 1]) : null
+        index < bracketRounds.length - 1 ? renderLinearConnector(round, bracketRounds[index + 1]) : null
       ];
     })}
   </div>;
@@ -349,8 +373,8 @@ function OTHCup() {
                     const matchInfoText = match.scoring_note;
                     const isInProgress = match.round_status === 'in progress';
                     return <div key={`${match.round_number}-${index}`} className={`cup-group-match-row ${isInProgress ? 'in-progress' : ''}`}>{isInProgress && <span className="cup-in-progress-badge">In Progress</span>}<div className="cup-group-match-sides">
-                      <div className={`cup-group-match-side ${winnerId === teamOneId ? 'winner' : ''}`}><span>{match.team_one_manager || match.team_one_name}</span><b>{matchInfoText && winnerId === teamOneId && <span className="cup-tiebreak-info" role="img" tabIndex="0" aria-label={matchInfoText} title={matchInfoText}><span>?</span></span>}{scoreText(match.score_one)}</b></div>
-                      <div className={`cup-group-match-side ${winnerId === teamTwoId ? 'winner' : ''}`}><span>{match.team_two_manager || match.team_two_name}</span><b>{matchInfoText && winnerId === teamTwoId && <span className="cup-tiebreak-info" role="img" tabIndex="0" aria-label={matchInfoText} title={matchInfoText}><span>?</span></span>}{scoreText(match.score_two)}</b></div>
+                      <div className={`cup-group-match-side ${winnerId === teamOneId ? 'winner' : ''}`}><span>{match.team_one_manager || match.team_one_name}</span><b>{matchInfoText && winnerId === teamOneId && <span className="cup-tiebreak-info" role="img" tabIndex="0" aria-label={matchInfoText} title={matchInfoText}><span>?</span></span>}{scoreText(isInProgress && match.live_score_one !== null ? match.live_score_one : match.score_one)}</b></div>
+                      <div className={`cup-group-match-side ${winnerId === teamTwoId ? 'winner' : ''}`}><span>{match.team_two_manager || match.team_two_name}</span><b>{matchInfoText && winnerId === teamTwoId && <span className="cup-tiebreak-info" role="img" tabIndex="0" aria-label={matchInfoText} title={matchInfoText}><span>?</span></span>}{scoreText(isInProgress && match.live_score_two !== null ? match.live_score_two : match.score_two)}</b></div>
                     </div></div>;
                   })}</div>}
                 </>;
@@ -363,7 +387,11 @@ function OTHCup() {
           <p>{tournament.status === 'upcoming' ? 'The knockout bracket will appear here when the tournament begins.' : tournament.status === 'in progress' ? (knockoutStartWeek ? `The bracket stage starts in Week ${knockoutStartWeek}.` : 'The bracket stage has not started yet.') : 'Bracket data is not available for this tournament.'}</p>
         </section> : <>
           <section className="cup-bracket-tools">
-            <label>Start at <select value={effectiveStartRound} onChange={event => setParam('round', event.target.value)}>{roundPickerRounds.map(round => <option key={round.round_number} value={round.round_number}>{roundTitle(round, isDoubleElimination)}</option>)}</select></label>
+            <div className="cup-round-picker"><span>Start at</span><div className="cup-round-picker-control">
+              <button type="button" className="cup-round-arrow" disabled={selectedRoundIndex <= 0} onClick={() => setParam('round', roundPickerRounds[selectedRoundIndex - 1]?.round_number)} aria-label="Start at previous round">‹</button>
+              <select aria-label="Start at round" value={effectiveStartRound} onChange={event => setParam('round', event.target.value)}>{roundPickerRounds.map(round => <option key={round.round_number} value={round.round_number}>{roundTitle(round, isDoubleElimination, initialBracketSize, firstRoundNumber)}</option>)}</select>
+              <button type="button" className="cup-round-arrow" disabled={selectedRoundIndex < 0 || selectedRoundIndex >= roundPickerRounds.length - 1} onClick={() => setParam('round', roundPickerRounds[selectedRoundIndex + 1]?.round_number)} aria-label="Start at next round">›</button>
+            </div></div>
             <div className="zoom-tools"><button onClick={() => setParam('zoom', Math.max(0.75, zoom - 0.1).toFixed(2))} aria-label="Zoom out">−</button><span>{Math.round(zoom * 100)}%</span><button onClick={() => setParam('zoom', Math.min(1.2, zoom + 0.1).toFixed(2))} aria-label="Zoom in">+</button></div>
             <label className="spotlight-picker">Follow manager <select value={spotlight} onChange={event => setSpotlight(event.target.value)}><option value="">All teams</option>{teamOptions.map(team => <option key={team.team_id} value={team.team_id}>{team.manager_name || team.team_name}</option>)}</select></label>
           </section>

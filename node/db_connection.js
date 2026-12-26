@@ -52,7 +52,7 @@ async function handleV2(request, response) {
 		case "/othcup":
 		{
 			try {
-				const cupData = await getOthCupData(pool, query.year);
+				const cupData = await getOthCupData(pool, query.year, current_year, current_week);
 				response.writeHead(200, {"Content-Type": "application/json", "Access-Control-Allow-Origin": "*"});
 				response.end(JSON.stringify(cupData));
 			} catch (error) {
