@@ -5,6 +5,7 @@ var http = require("http"),
     config = require("/home/jeremy/oth_shared/config.json"),
 	{ spawn } = require("child_process");
 const getOthCupData = require("./othcup_data");
+const currentPFIsStale = require("./current_pf_state");
 
 // TODO: parameterized queries/refactor
 
@@ -230,10 +231,13 @@ http.createServer(async function(request, response) {
 		}
 
 		if (query.year == "week") {
+			const currentScoresStale = await currentPFIsStale(pool, year);
+			const currentWeekPFForTotals = currentScoresStale ? "0" : "t1.currentWeekPF";
+			const opponentCurrentWeekPFForTotals = currentScoresStale ? "0" : "t2.currentWeekPF";
 			sql = `
 				SELECT Leagues.id as leagueID, Leagues.tier as tier, t1.teamID as teamID, Leagues.name as leaguename, t1.name as teamname, Users.FFname, Users.FFid, 
-					t1.currentWeekPF, round(t1.currentWeekPF + t1.pointsFor, 2) regTotal, round(IFNULL(t1.points_for_playoff, 0) + t1.currentWeekPF, 2) as postTotal, t2.currentWeekPF as PA,
-					round(t2.currentWeekPF + t1.pointsAgainst, 2) as regPATotal, round(IFNULL(t1.points_against_playoff, 0) + t2.currentWeekPF, 2) as postPATotal from Teams as t1
+					t1.currentWeekPF, round(${currentWeekPFForTotals} + t1.pointsFor, 2) regTotal, round(IFNULL(t1.points_for_playoff, 0) + ${currentWeekPFForTotals}, 2) as postTotal, t2.currentWeekPF as PA,
+					round(${opponentCurrentWeekPFForTotals} + t1.pointsAgainst, 2) as regPATotal, round(IFNULL(t1.points_against_playoff, 0) + ${opponentCurrentWeekPFForTotals}, 2) as postPATotal from Teams as t1
 					INNER JOIN Leagues on (t1.leagueID=Leagues.id AND t1.year=Leagues.year)
 					INNER JOIN Users on t1.ownerID=Users.FFid
 					LEFT JOIN Teams as t2 on (t1.CurrOpp=t2.teamID AND t1.year=t2.year)

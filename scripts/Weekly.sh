@@ -31,7 +31,7 @@ fi
 echo "WeekVars Incremented!"
 
 # Update OTH Cup
-/var/www/OldTimeHockey/scripts/oth.venv/bin/python3 /var/www/OldTimeHockey/scripts/UpdateOTHCup.py
+/var/www/OldTimeHockey/scripts/oth.venv/bin/python3 /var/www/OldTimeHockey/scripts/UpdateOTHCup.py "$year" "$week"
 echo "UpdateOTHCup Complete!"
 
 # Run weekly database copy

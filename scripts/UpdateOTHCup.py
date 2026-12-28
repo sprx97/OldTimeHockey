@@ -1,3 +1,4 @@
+import argparse
 import json
 import os
 import sys
@@ -190,7 +191,16 @@ def create_next_knockout_round(cursor, year, week, cup_data):
 
 # Apply weekly statuses, seed completed group play, and create a ready knockout round.
 def main():
-    year, week = Shared.get_week_vars()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("year", nargs="?", type=int)
+    parser.add_argument("week", nargs="?", type=int)
+    args = parser.parse_args()
+    if args.year is None and args.week is None:
+        year, week = Shared.get_week_vars()
+    elif args.year is not None and args.week is not None:
+        year, week = args.year, args.week
+    else:
+        parser.error("year and week must be provided together")
 
     db = Shared.connect_to_database()
     try:
