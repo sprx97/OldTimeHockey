@@ -1,0 +1,1318 @@
+{
+    "63238": {
+        "name": "Hehe and Haha",
+        "owner": "wrenn",
+        "wins": 12,
+        "losses": 1,
+        "PF": 2929.0,
+        "playoff_odds": 99.99,
+        "seeds": [
+            94.11,
+            4.56,
+            0.98,
+            0.26,
+            0.07,
+            0.02,
+            0.01,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "records": {
+            "10-0": {
+                "made_playoffs": 1557,
+                "total": 1557,
+                "odds": 100.0
+            },
+            "9-1": {
+                "made_playoffs": 8158,
+                "total": 8158,
+                "odds": 100.0
+            },
+            "8-2": {
+                "made_playoffs": 19081,
+                "total": 19081,
+                "odds": 100.0
+            },
+            "7-3": {
+                "made_playoffs": 26277,
+                "total": 26277,
+                "odds": 100.0
+            },
+            "6-4": {
+                "made_playoffs": 23110,
+                "total": 23110,
+                "odds": 100.0
+            },
+            "5-5": {
+                "made_playoffs": 13954,
+                "total": 13954,
+                "odds": 100.0
+            },
+            "4-6": {
+                "made_playoffs": 5796,
+                "total": 5796,
+                "odds": 100.0
+            },
+            "3-7": {
+                "made_playoffs": 1731,
+                "total": 1731,
+                "odds": 100.0
+            },
+            "2-8": {
+                "made_playoffs": 300,
+                "total": 301,
+                "odds": 99.67
+            },
+            "1-9": {
+                "made_playoffs": 29,
+                "total": 34,
+                "odds": 85.29
+            },
+            "0-10": {
+                "made_playoffs": 0,
+                "total": 1,
+                "odds": 0.0
+            }
+        },
+        "current_week": {
+            "win": {
+                "make_playoffs": 70027,
+                "total": 70027,
+                "odds": 100.0
+            },
+            "loss": {
+                "make_playoffs": 29966,
+                "total": 29973,
+                "odds": 99.98
+            }
+        },
+        "PF_avg": 225.30769230769232
+    },
+    "63236": {
+        "name": "Dewey's Delusions",
+        "owner": "DeweyDecimals",
+        "wins": 9,
+        "losses": 4,
+        "PF": 2568.15,
+        "playoff_odds": 92.88,
+        "seeds": [
+            2.3,
+            33.54,
+            22.32,
+            15.92,
+            11.22,
+            7.57,
+            4.46,
+            1.91,
+            0.61,
+            0.12,
+            0.02,
+            0.01,
+            0.0,
+            0.0
+        ],
+        "records": {
+            "10-0": {
+                "made_playoffs": 430,
+                "total": 430,
+                "odds": 100.0
+            },
+            "9-1": {
+                "made_playoffs": 2987,
+                "total": 2987,
+                "odds": 100.0
+            },
+            "8-2": {
+                "made_playoffs": 9866,
+                "total": 9866,
+                "odds": 100.0
+            },
+            "7-3": {
+                "made_playoffs": 19514,
+                "total": 19514,
+                "odds": 100.0
+            },
+            "6-4": {
+                "made_playoffs": 24915,
+                "total": 24916,
+                "odds": 100.0
+            },
+            "5-5": {
+                "made_playoffs": 21720,
+                "total": 21851,
+                "odds": 99.4
+            },
+            "4-6": {
+                "made_playoffs": 11307,
+                "total": 13187,
+                "odds": 85.74
+            },
+            "3-7": {
+                "made_playoffs": 2076,
+                "total": 5547,
+                "odds": 37.43
+            },
+            "2-8": {
+                "made_playoffs": 62,
+                "total": 1462,
+                "odds": 4.24
+            },
+            "1-9": {
+                "made_playoffs": 0,
+                "total": 218,
+                "odds": 0.0
+            },
+            "0-10": {
+                "made_playoffs": 0,
+                "total": 22,
+                "odds": 0.0
+            }
+        },
+        "current_week": {
+            "win": {
+                "make_playoffs": 52927,
+                "total": 54801,
+                "odds": 96.58
+            },
+            "loss": {
+                "make_playoffs": 39950,
+                "total": 45199,
+                "odds": 88.39
+            }
+        },
+        "PF_avg": 197.55
+    },
+    "63315": {
+        "name": "Team McNuggs",
+        "owner": "LeeroyMcNuggs",
+        "wins": 9,
+        "losses": 4,
+        "PF": 2483.3,
+        "playoff_odds": 84.06,
+        "seeds": [
+            1.35,
+            18.4,
+            19.01,
+            17.49,
+            15.32,
+            12.48,
+            8.87,
+            4.81,
+            1.77,
+            0.39,
+            0.08,
+            0.01,
+            0.0,
+            0.0
+        ],
+        "records": {
+            "10-0": {
+                "made_playoffs": 126,
+                "total": 126,
+                "odds": 100.0
+            },
+            "9-1": {
+                "made_playoffs": 1238,
+                "total": 1238,
+                "odds": 100.0
+            },
+            "8-2": {
+                "made_playoffs": 5133,
+                "total": 5133,
+                "odds": 100.0
+            },
+            "7-3": {
+                "made_playoffs": 12906,
+                "total": 12906,
+                "odds": 100.0
+            },
+            "6-4": {
+                "made_playoffs": 21762,
+                "total": 21762,
+                "odds": 100.0
+            },
+            "5-5": {
+                "made_playoffs": 24295,
+                "total": 24550,
+                "odds": 98.96
+            },
+            "4-6": {
+                "made_playoffs": 15558,
+                "total": 19501,
+                "odds": 79.78
+            },
+            "3-7": {
+                "made_playoffs": 2961,
+                "total": 10414,
+                "odds": 28.43
+            },
+            "2-8": {
+                "made_playoffs": 78,
+                "total": 3558,
+                "odds": 2.19
+            },
+            "1-9": {
+                "made_playoffs": 0,
+                "total": 737,
+                "odds": 0.0
+            },
+            "0-10": {
+                "made_playoffs": 0,
+                "total": 75,
+                "odds": 0.0
+            }
+        },
+        "current_week": {
+            "win": {
+                "make_playoffs": 53466,
+                "total": 59644,
+                "odds": 89.64
+            },
+            "loss": {
+                "make_playoffs": 30591,
+                "total": 40356,
+                "odds": 75.8
+            }
+        },
+        "PF_avg": 191.02307692307693
+    },
+    "63287": {
+        "name": "Tranquil Chaos",
+        "owner": "TranquilChaos",
+        "wins": 9,
+        "losses": 4,
+        "PF": 2397.45,
+        "playoff_odds": 81.38,
+        "seeds": [
+            0.82,
+            15.96,
+            17.75,
+            17.19,
+            16.09,
+            13.57,
+            10.14,
+            5.58,
+            2.15,
+            0.6,
+            0.11,
+            0.03,
+            0.0,
+            0.0
+        ],
+        "records": {
+            "10-0": {
+                "made_playoffs": 140,
+                "total": 140,
+                "odds": 100.0
+            },
+            "9-1": {
+                "made_playoffs": 1231,
+                "total": 1231,
+                "odds": 100.0
+            },
+            "8-2": {
+                "made_playoffs": 5085,
+                "total": 5085,
+                "odds": 100.0
+            },
+            "7-3": {
+                "made_playoffs": 12924,
+                "total": 12924,
+                "odds": 100.0
+            },
+            "6-4": {
+                "made_playoffs": 21668,
+                "total": 21670,
+                "odds": 99.99
+            },
+            "5-5": {
+                "made_playoffs": 24045,
+                "total": 24528,
+                "odds": 98.03
+            },
+            "4-6": {
+                "made_playoffs": 14026,
+                "total": 19455,
+                "odds": 72.09
+            },
+            "3-7": {
+                "made_playoffs": 2215,
+                "total": 10495,
+                "odds": 21.11
+            },
+            "2-8": {
+                "made_playoffs": 42,
+                "total": 3619,
+                "odds": 1.16
+            },
+            "1-9": {
+                "made_playoffs": 1,
+                "total": 776,
+                "odds": 0.13
+            },
+            "0-10": {
+                "made_playoffs": 0,
+                "total": 77,
+                "odds": 0.0
+            }
+        },
+        "current_week": {
+            "win": {
+                "make_playoffs": 40437,
+                "total": 45199,
+                "odds": 89.46
+            },
+            "loss": {
+                "make_playoffs": 40940,
+                "total": 54801,
+                "odds": 74.71
+            }
+        },
+        "PF_avg": 184.41923076923075
+    },
+    "63424": {
+        "name": "Darkwing Pucks",
+        "owner": "Ducksfan17",
+        "wins": 8,
+        "losses": 5,
+        "PF": 2548.65,
+        "playoff_odds": 80.09,
+        "seeds": [
+            0.73,
+            12.8,
+            17.02,
+            17.85,
+            16.91,
+            14.79,
+            10.76,
+            5.84,
+            2.4,
+            0.67,
+            0.18,
+            0.05,
+            0.01,
+            0.0
+        ],
+        "records": {
+            "10-0": {
+                "made_playoffs": 277,
+                "total": 277,
+                "odds": 100.0
+            },
+            "9-1": {
+                "made_playoffs": 2311,
+                "total": 2311,
+                "odds": 100.0
+            },
+            "8-2": {
+                "made_playoffs": 8310,
+                "total": 8310,
+                "odds": 100.0
+            },
+            "7-3": {
+                "made_playoffs": 17726,
+                "total": 17727,
+                "odds": 99.99
+            },
+            "6-4": {
+                "made_playoffs": 24257,
+                "total": 24388,
+                "odds": 99.46
+            },
+            "5-5": {
+                "made_playoffs": 20253,
+                "total": 23173,
+                "odds": 87.4
+            },
+            "4-6": {
+                "made_playoffs": 6531,
+                "total": 14949,
+                "odds": 43.69
+            },
+            "3-7": {
+                "made_playoffs": 429,
+                "total": 6684,
+                "odds": 6.42
+            },
+            "2-8": {
+                "made_playoffs": 1,
+                "total": 1846,
+                "odds": 0.05
+            },
+            "1-9": {
+                "made_playoffs": 0,
+                "total": 306,
+                "odds": 0.0
+            },
+            "0-10": {
+                "made_playoffs": 0,
+                "total": 29,
+                "odds": 0.0
+            }
+        },
+        "current_week": {
+            "win": {
+                "make_playoffs": 50755,
+                "total": 58104,
+                "odds": 87.35
+            },
+            "loss": {
+                "make_playoffs": 29340,
+                "total": 41896,
+                "odds": 70.03
+            }
+        },
+        "PF_avg": 196.05
+    },
+    "63402": {
+        "name": "Cherry Pickers",
+        "owner": "IS350",
+        "wins": 8,
+        "losses": 5,
+        "PF": 2526.85,
+        "playoff_odds": 76.45,
+        "seeds": [
+            0.59,
+            11.22,
+            14.72,
+            16.83,
+            17.07,
+            16.03,
+            12.29,
+            7.12,
+            3.03,
+            0.82,
+            0.22,
+            0.06,
+            0.01,
+            0.0
+        ],
+        "records": {
+            "10-0": {
+                "made_playoffs": 216,
+                "total": 216,
+                "odds": 100.0
+            },
+            "9-1": {
+                "made_playoffs": 1803,
+                "total": 1803,
+                "odds": 100.0
+            },
+            "8-2": {
+                "made_playoffs": 6812,
+                "total": 6812,
+                "odds": 100.0
+            },
+            "7-3": {
+                "made_playoffs": 15963,
+                "total": 15965,
+                "odds": 99.99
+            },
+            "6-4": {
+                "made_playoffs": 23724,
+                "total": 23879,
+                "odds": 99.35
+            },
+            "5-5": {
+                "made_playoffs": 20702,
+                "total": 23891,
+                "odds": 86.65
+            },
+            "4-6": {
+                "made_playoffs": 6776,
+                "total": 16618,
+                "odds": 40.78
+            },
+            "3-7": {
+                "made_playoffs": 454,
+                "total": 7921,
+                "odds": 5.73
+            },
+            "2-8": {
+                "made_playoffs": 2,
+                "total": 2418,
+                "odds": 0.08
+            },
+            "1-9": {
+                "made_playoffs": 0,
+                "total": 422,
+                "odds": 0.0
+            },
+            "0-10": {
+                "made_playoffs": 0,
+                "total": 55,
+                "odds": 0.0
+            }
+        },
+        "current_week": {
+            "win": {
+                "make_playoffs": 50266,
+                "total": 60408,
+                "odds": 83.21
+            },
+            "loss": {
+                "make_playoffs": 26186,
+                "total": 39592,
+                "odds": 66.14
+            }
+        },
+        "PF_avg": 194.37307692307692
+    },
+    "63245": {
+        "name": "Collegetown Condors",
+        "owner": "Stereax",
+        "wins": 7,
+        "losses": 6,
+        "PF": 2458.4,
+        "playoff_odds": 48.54,
+        "seeds": [
+            0.09,
+            2.91,
+            5.98,
+            9.37,
+            13.12,
+            17.07,
+            19.95,
+            16.1,
+            9.51,
+            4.01,
+            1.36,
+            0.4,
+            0.11,
+            0.01
+        ],
+        "records": {
+            "10-0": {
+                "made_playoffs": 150,
+                "total": 150,
+                "odds": 100.0
+            },
+            "9-1": {
+                "made_playoffs": 1437,
+                "total": 1437,
+                "odds": 100.0
+            },
+            "8-2": {
+                "made_playoffs": 6012,
+                "total": 6012,
+                "odds": 100.0
+            },
+            "7-3": {
+                "made_playoffs": 14444,
+                "total": 14628,
+                "odds": 98.74
+            },
+            "6-4": {
+                "made_playoffs": 18323,
+                "total": 22742,
+                "odds": 80.57
+            },
+            "5-5": {
+                "made_playoffs": 7601,
+                "total": 24335,
+                "odds": 31.23
+            },
+            "4-6": {
+                "made_playoffs": 563,
+                "total": 18003,
+                "odds": 3.13
+            },
+            "3-7": {
+                "made_playoffs": 6,
+                "total": 9037,
+                "odds": 0.07
+            },
+            "2-8": {
+                "made_playoffs": 0,
+                "total": 2990,
+                "odds": 0.0
+            },
+            "1-9": {
+                "made_playoffs": 0,
+                "total": 614,
+                "odds": 0.0
+            },
+            "0-10": {
+                "made_playoffs": 0,
+                "total": 52,
+                "odds": 0.0
+            }
+        },
+        "current_week": {
+            "win": {
+                "make_playoffs": 33759,
+                "total": 58646,
+                "odds": 57.56
+            },
+            "loss": {
+                "make_playoffs": 14777,
+                "total": 41354,
+                "odds": 35.73
+            }
+        },
+        "PF_avg": 189.1076923076923
+    },
+    "63243": {
+        "name": "Greg\u2019s Mid Team",
+        "owner": "gregfromstl",
+        "wins": 6,
+        "losses": 7,
+        "PF": 2372.65,
+        "playoff_odds": 21.06,
+        "seeds": [
+            0.01,
+            0.41,
+            1.43,
+            3.22,
+            5.9,
+            10.1,
+            16.39,
+            23.51,
+            20.07,
+            10.85,
+            5.08,
+            2.19,
+            0.76,
+            0.1
+        ],
+        "records": {
+            "10-0": {
+                "made_playoffs": 117,
+                "total": 117,
+                "odds": 100.0
+            },
+            "9-1": {
+                "made_playoffs": 1195,
+                "total": 1195,
+                "odds": 100.0
+            },
+            "8-2": {
+                "made_playoffs": 5054,
+                "total": 5165,
+                "odds": 97.85
+            },
+            "7-3": {
+                "made_playoffs": 9479,
+                "total": 13021,
+                "odds": 72.8
+            },
+            "6-4": {
+                "made_playoffs": 4804,
+                "total": 21861,
+                "odds": 21.98
+            },
+            "5-5": {
+                "made_playoffs": 409,
+                "total": 24832,
+                "odds": 1.65
+            },
+            "4-6": {
+                "made_playoffs": 3,
+                "total": 19350,
+                "odds": 0.02
+            },
+            "3-7": {
+                "made_playoffs": 0,
+                "total": 10125,
+                "odds": 0.0
+            },
+            "2-8": {
+                "made_playoffs": 0,
+                "total": 3535,
+                "odds": 0.0
+            },
+            "1-9": {
+                "made_playoffs": 0,
+                "total": 731,
+                "odds": 0.0
+            },
+            "0-10": {
+                "made_playoffs": 0,
+                "total": 68,
+                "odds": 0.0
+            }
+        },
+        "current_week": {
+            "win": {
+                "make_playoffs": 15763,
+                "total": 57036,
+                "odds": 27.64
+            },
+            "loss": {
+                "make_playoffs": 5298,
+                "total": 42964,
+                "odds": 12.33
+            }
+        },
+        "PF_avg": 182.51153846153846
+    },
+    "63294": {
+        "name": "Russell George",
+        "owner": "xdripz07",
+        "wins": 6,
+        "losses": 7,
+        "PF": 2253.0,
+        "playoff_odds": 12.33,
+        "seeds": [
+            0.0,
+            0.18,
+            0.72,
+            1.66,
+            3.53,
+            6.24,
+            11.27,
+            19.69,
+            25.25,
+            16.33,
+            8.79,
+            4.56,
+            1.61,
+            0.18
+        ],
+        "records": {
+            "10-0": {
+                "made_playoffs": 37,
+                "total": 37,
+                "odds": 100.0
+            },
+            "9-1": {
+                "made_playoffs": 609,
+                "total": 610,
+                "odds": 99.84
+            },
+            "8-2": {
+                "made_playoffs": 3050,
+                "total": 3136,
+                "odds": 97.26
+            },
+            "7-3": {
+                "made_playoffs": 6012,
+                "total": 9271,
+                "odds": 64.85
+            },
+            "6-4": {
+                "made_playoffs": 2476,
+                "total": 18188,
+                "odds": 13.61
+            },
+            "5-5": {
+                "made_playoffs": 144,
+                "total": 24660,
+                "odds": 0.58
+            },
+            "4-6": {
+                "made_playoffs": 2,
+                "total": 22321,
+                "odds": 0.01
+            },
+            "3-7": {
+                "made_playoffs": 0,
+                "total": 14256,
+                "odds": 0.0
+            },
+            "2-8": {
+                "made_playoffs": 0,
+                "total": 5986,
+                "odds": 0.0
+            },
+            "1-9": {
+                "made_playoffs": 0,
+                "total": 1389,
+                "odds": 0.0
+            },
+            "0-10": {
+                "made_playoffs": 0,
+                "total": 146,
+                "odds": 0.0
+            }
+        },
+        "current_week": {
+            "win": {
+                "make_playoffs": 8353,
+                "total": 41896,
+                "odds": 19.94
+            },
+            "loss": {
+                "make_playoffs": 3977,
+                "total": 58104,
+                "odds": 6.84
+            }
+        },
+        "PF_avg": 173.30769230769232
+    },
+    "63247": {
+        "name": "worm farming",
+        "owner": "Squeegee",
+        "wins": 5,
+        "losses": 8,
+        "PF": 2146.4,
+        "playoff_odds": 2.25,
+        "seeds": [
+            0.0,
+            0.01,
+            0.06,
+            0.18,
+            0.56,
+            1.44,
+            3.51,
+            8.22,
+            16.35,
+            25.09,
+            20.2,
+            14.21,
+            8.11,
+            2.05
+        ],
+        "records": {
+            "10-0": {
+                "made_playoffs": 19,
+                "total": 19,
+                "odds": 100.0
+            },
+            "9-1": {
+                "made_playoffs": 282,
+                "total": 292,
+                "odds": 96.58
+            },
+            "8-2": {
+                "made_playoffs": 1134,
+                "total": 1818,
+                "odds": 62.38
+            },
+            "7-3": {
+                "made_playoffs": 756,
+                "total": 6288,
+                "odds": 12.02
+            },
+            "6-4": {
+                "made_playoffs": 58,
+                "total": 14503,
+                "odds": 0.4
+            },
+            "5-5": {
+                "made_playoffs": 1,
+                "total": 22673,
+                "odds": 0.0
+            },
+            "4-6": {
+                "made_playoffs": 0,
+                "total": 24719,
+                "odds": 0.0
+            },
+            "3-7": {
+                "made_playoffs": 0,
+                "total": 18128,
+                "odds": 0.0
+            },
+            "2-8": {
+                "made_playoffs": 0,
+                "total": 8795,
+                "odds": 0.0
+            },
+            "1-9": {
+                "made_playoffs": 0,
+                "total": 2480,
+                "odds": 0.0
+            },
+            "0-10": {
+                "made_playoffs": 0,
+                "total": 285,
+                "odds": 0.0
+            }
+        },
+        "current_week": {
+            "win": {
+                "make_playoffs": 1435,
+                "total": 29973,
+                "odds": 4.79
+            },
+            "loss": {
+                "make_playoffs": 815,
+                "total": 70027,
+                "odds": 1.16
+            }
+        },
+        "PF_avg": 165.1076923076923
+    },
+    "63248": {
+        "name": "Hughes your daddy",
+        "owner": "Mrchicken1226",
+        "wins": 4,
+        "losses": 9,
+        "PF": 2139.0,
+        "playoff_odds": 0.46,
+        "seeds": [
+            0.0,
+            0.0,
+            0.0,
+            0.03,
+            0.1,
+            0.32,
+            1.08,
+            3.19,
+            7.78,
+            16.15,
+            22.65,
+            24.49,
+            17.55,
+            6.64
+        ],
+        "records": {
+            "10-0": {
+                "made_playoffs": 8,
+                "total": 8,
+                "odds": 100.0
+            },
+            "9-1": {
+                "made_playoffs": 168,
+                "total": 220,
+                "odds": 76.36
+            },
+            "8-2": {
+                "made_playoffs": 243,
+                "total": 1365,
+                "odds": 17.8
+            },
+            "7-3": {
+                "made_playoffs": 40,
+                "total": 5287,
+                "odds": 0.76
+            },
+            "6-4": {
+                "made_playoffs": 0,
+                "total": 13231,
+                "odds": 0.0
+            },
+            "5-5": {
+                "made_playoffs": 0,
+                "total": 21898,
+                "odds": 0.0
+            },
+            "4-6": {
+                "made_playoffs": 0,
+                "total": 25438,
+                "odds": 0.0
+            },
+            "3-7": {
+                "made_playoffs": 0,
+                "total": 19369,
+                "odds": 0.0
+            },
+            "2-8": {
+                "made_playoffs": 0,
+                "total": 9840,
+                "odds": 0.0
+            },
+            "1-9": {
+                "made_playoffs": 0,
+                "total": 2961,
+                "odds": 0.0
+            },
+            "0-10": {
+                "made_playoffs": 0,
+                "total": 383,
+                "odds": 0.0
+            }
+        },
+        "current_week": {
+            "win": {
+                "make_playoffs": 396,
+                "total": 41354,
+                "odds": 0.96
+            },
+            "loss": {
+                "make_playoffs": 63,
+                "total": 58646,
+                "odds": 0.11
+            }
+        },
+        "PF_avg": 164.53846153846155
+    },
+    "63401": {
+        "name": "Dutch Ducks",
+        "owner": "eh2026",
+        "wins": 4,
+        "losses": 9,
+        "PF": 2120.35,
+        "playoff_odds": 0.41,
+        "seeds": [
+            0.0,
+            0.0,
+            0.01,
+            0.02,
+            0.1,
+            0.29,
+            0.94,
+            2.83,
+            7.25,
+            15.17,
+            22.73,
+            23.89,
+            19.35,
+            7.44
+        ],
+        "records": {
+            "10-0": {
+                "made_playoffs": 11,
+                "total": 11,
+                "odds": 100.0
+            },
+            "9-1": {
+                "made_playoffs": 146,
+                "total": 203,
+                "odds": 71.92
+            },
+            "8-2": {
+                "made_playoffs": 226,
+                "total": 1317,
+                "odds": 17.16
+            },
+            "7-3": {
+                "made_playoffs": 32,
+                "total": 5167,
+                "odds": 0.62
+            },
+            "6-4": {
+                "made_playoffs": 0,
+                "total": 12723,
+                "odds": 0.0
+            },
+            "5-5": {
+                "made_playoffs": 0,
+                "total": 21591,
+                "odds": 0.0
+            },
+            "4-6": {
+                "made_playoffs": 0,
+                "total": 25068,
+                "odds": 0.0
+            },
+            "3-7": {
+                "made_playoffs": 0,
+                "total": 20125,
+                "odds": 0.0
+            },
+            "2-8": {
+                "made_playoffs": 0,
+                "total": 10259,
+                "odds": 0.0
+            },
+            "1-9": {
+                "made_playoffs": 0,
+                "total": 3096,
+                "odds": 0.0
+            },
+            "0-10": {
+                "made_playoffs": 0,
+                "total": 440,
+                "odds": 0.0
+            }
+        },
+        "current_week": {
+            "win": {
+                "make_playoffs": 348,
+                "total": 40356,
+                "odds": 0.86
+            },
+            "loss": {
+                "make_playoffs": 67,
+                "total": 59644,
+                "odds": 0.11
+            }
+        },
+        "PF_avg": 163.10384615384615
+    },
+    "63313": {
+        "name": "Harambe's Avengers",
+        "owner": "Garmose",
+        "wins": 3,
+        "losses": 10,
+        "PF": 2135.15,
+        "playoff_odds": 0.1,
+        "seeds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.01,
+            0.08,
+            0.32,
+            1.15,
+            3.53,
+            8.56,
+            15.11,
+            22.27,
+            33.58,
+            15.38
+        ],
+        "records": {
+            "10-0": {
+                "made_playoffs": 12,
+                "total": 15,
+                "odds": 80.0
+            },
+            "9-1": {
+                "made_playoffs": 55,
+                "total": 219,
+                "odds": 25.11
+            },
+            "8-2": {
+                "made_playoffs": 31,
+                "total": 1432,
+                "odds": 2.16
+            },
+            "7-3": {
+                "made_playoffs": 0,
+                "total": 5374,
+                "odds": 0.0
+            },
+            "6-4": {
+                "made_playoffs": 0,
+                "total": 12830,
+                "odds": 0.0
+            },
+            "5-5": {
+                "made_playoffs": 0,
+                "total": 21656,
+                "odds": 0.0
+            },
+            "4-6": {
+                "made_playoffs": 0,
+                "total": 24965,
+                "odds": 0.0
+            },
+            "3-7": {
+                "made_playoffs": 0,
+                "total": 19899,
+                "odds": 0.0
+            },
+            "2-8": {
+                "made_playoffs": 0,
+                "total": 10135,
+                "odds": 0.0
+            },
+            "1-9": {
+                "made_playoffs": 0,
+                "total": 3088,
+                "odds": 0.0
+            },
+            "0-10": {
+                "made_playoffs": 0,
+                "total": 387,
+                "odds": 0.0
+            }
+        },
+        "current_week": {
+            "win": {
+                "make_playoffs": 86,
+                "total": 39592,
+                "odds": 0.22
+            },
+            "loss": {
+                "make_playoffs": 12,
+                "total": 60408,
+                "odds": 0.02
+            }
+        },
+        "PF_avg": 164.2423076923077
+    },
+    "63284": {
+        "name": "Stinkus HC",
+        "owner": "stinkus1",
+        "wins": 1,
+        "losses": 12,
+        "PF": 2111.15,
+        "playoff_odds": 0.0,
+        "seeds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.01,
+            0.05,
+            0.29,
+            1.23,
+            3.46,
+            7.85,
+            18.91,
+            68.2
+        ],
+        "records": {
+            "10-0": {
+                "made_playoffs": 0,
+                "total": 11,
+                "odds": 0.0
+            },
+            "9-1": {
+                "made_playoffs": 0,
+                "total": 199,
+                "odds": 0.0
+            },
+            "8-2": {
+                "made_playoffs": 0,
+                "total": 1407,
+                "odds": 0.0
+            },
+            "7-3": {
+                "made_playoffs": 0,
+                "total": 5078,
+                "odds": 0.0
+            },
+            "6-4": {
+                "made_playoffs": 0,
+                "total": 12921,
+                "odds": 0.0
+            },
+            "5-5": {
+                "made_playoffs": 0,
+                "total": 21333,
+                "odds": 0.0
+            },
+            "4-6": {
+                "made_playoffs": 0,
+                "total": 25166,
+                "odds": 0.0
+            },
+            "3-7": {
+                "made_playoffs": 0,
+                "total": 19995,
+                "odds": 0.0
+            },
+            "2-8": {
+                "made_playoffs": 0,
+                "total": 10311,
+                "odds": 0.0
+            },
+            "1-9": {
+                "made_playoffs": 0,
+                "total": 3179,
+                "odds": 0.0
+            },
+            "0-10": {
+                "made_playoffs": 0,
+                "total": 400,
+                "odds": 0.0
+            }
+        },
+        "current_week": {
+            "win": {
+                "make_playoffs": 0,
+                "total": 42964,
+                "odds": 0.0
+            },
+            "loss": {
+                "make_playoffs": 0,
+                "total": 57036,
+                "odds": 0.0
+            }
+        },
+        "PF_avg": 162.39615384615385
+    }
+}
